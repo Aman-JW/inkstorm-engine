@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111012">
+  <meta name="description" content="Inkstorm Engine turns illustrations into cinematic brushstroke reveals and comic-painted motion. Explore artwork, motion studies and the renderer.">
+  <title>Inkstorm Engine — Art in Motion</title>
+  <link rel="preload" as="image" href="assets/artwork/inkstorm-engine-comic-banner.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script src="showcase.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Inkstorm Engine home">
+      <span class="brand-mark" aria-hidden="true">I</span>
+      <span class="brand-name">INKSTORM<span>ENGINE</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation">
+      <span></span><span></span>
+    </button>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="#artwork">Artwork</a>
+      <a href="#motion">Motion</a>
+      <a href="#engine">The engine</a>
+      <a class="nav-cta" href="https://github.com/Aman-JW/inkstorm-engine" target="_blank" rel="noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> ILLUSTRATION · INK · MOTION</p>
+        <h1>Make still art<br><em>move with impact.</em></h1>
+        <p class="hero-intro">A brushstroke renderer for cinematic reveals, graphic-novel energy and frames that feel painted by hand.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#artwork">Explore the artwork <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#motion">Watch the motion <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <a class="banner-visual" href="#artwork" aria-label="Explore the Inkstorm Engine illustrated banner">
+        <img
+          src="assets/artwork/inkstorm-engine-comic-banner.webp"
+          alt="Inkstorm Engine comic-style illustrated banner"
+          fetchpriority="high">
+        <span class="banner-caption"><span>01 / THE INKSTORM WORLD</span><span>SCROLL TO EXPLORE ↓</span></span>
+      </a>
+
+      <div class="hero-foot">
+        <span>BUILT TO TURN ART INTO MOTION</span>
+        <span>THREE.JS · PROCEDURAL BRUSHWORK · COMIC FINISH</span>
+      </div>
+    </section>
+
+    <section class="section artwork-section" id="artwork">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> THE ARTWORK</p>
+          <h2>Frames with a<br><em>story to tell.</em></h2>
+        </div>
+        <p class="section-note">A collection of cinematic illustrations shaped by expressive light, textured ink and bold colour.</p>
+      </div>
+
+      <div class="art-grid">
+        <figure class="art-card art-card-tall">
+          <div class="art-image">
+            <img src="assets/artwork/rainy-noir-under-amber-streetlight.webp" alt="Rainy noir street beneath an amber streetlight" loading="lazy">
+            <span class="art-index">01</span>
+          </div>
+          <figcaption><span>RAINY NOIR</span><span>ATMOSPHERE / LIGHT</span></figcaption>
+        </figure>
+        <figure class="art-card">
+          <div class="art-image">
+            <img src="assets/artwork/rugged-bearded-man-in-dramatic-brushstrokes.webp" alt="Rugged bearded man rendered in dramatic brushstrokes" loading="lazy">
+            <span class="art-index">02</span>
+          </div>
+          <figcaption><span>THE PORTRAIT</span><span>CHARACTER / INK</span></figcaption>
+        </figure>
+        <figure class="art-card">
+          <div class="art-image">
+            <img src="assets/artwork/neon-rain-shadow-alley.webp" alt="Neon-lit alley in the rain with deep shadows" loading="lazy">
+            <span class="art-index">03</span>
+          </div>
+          <figcaption><span>NEON SHADOWS</span><span>NOIR / COLOUR</span></figcaption>
+        </figure>
+        <figure class="art-card art-card-wide">
+          <div class="art-image">
+            <img src="assets/artwork/sunset-sentinel-above-the-city.webp" alt="A lone sentinel overlooking a city at sunset" loading="lazy">
+            <span class="art-index">04</span>
+          </div>
+          <figcaption><span>THE SENTINEL</span><span>HORIZON / SCALE</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="motion-section" id="motion">
+      <div class="section motion-inner">
+        <div class="section-heading motion-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> THE MOTION STUDIES</p>
+            <h2>See the ink<br><em>come alive.</em></h2>
+          </div>
+          <p class="section-note">Two short films from the Inkstorm collection. Press play to watch each reveal in full.</p>
+        </div>
+
+        <div class="video-grid">
+          <article class="video-card">
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="assets/artwork/rainy-noir-under-amber-streetlight.webp">
+                <source src="assets/videos/inkstorm-artwork-reveal.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+              </video>
+              <span class="video-number">FILM 01</span>
+            </div>
+            <div class="video-caption">
+              <div><h3>Artwork reveal</h3><p>From first mark to finished frame.</p></div>
+              <span class="video-duration">INK / REVEAL</span>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="video-frame">
+              <video controls playsinline preload="metadata" poster="assets/artwork/rugged-bearded-man-in-dramatic-brushstrokes.webp">
+                <source src="assets/videos/inkstorm-title-demo.mp4" type="video/mp4">
+                Your browser does not support HTML video.
+              </video>
+              <span class="video-number">FILM 02</span>
+            </div>
+            <div class="video-caption">
+              <div><h3>Title sequence</h3><p>Painted typography with a cinematic pulse.</p></div>
+              <span class="video-duration">TYPE / MOTION</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="engine-section section" id="engine">
+      <div class="engine-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> UNDER THE BRUSHSTROKES</p>
+        <h2>A renderer.<br><em>Not just a filter.</em></h2>
+        <p>Inkstorm is a Three.js engine for composing scenes from image layers, washes, dry-brush marks, hatching, ink contours and splatter — then revealing them over time.</p>
+        <a class="button button-light" href="https://github.com/Aman-JW/inkstorm-engine" target="_blank" rel="noreferrer">Explore the source <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="engine-specs" aria-label="Engine capabilities">
+        <div><span>01</span><strong>Layer-based scenes</strong><p>Compose a frame from reusable visual layers.</p></div>
+        <div><span>02</span><strong>Deterministic reveals</strong><p>Control timing, camera movement and seeded brushwork.</p></div>
+        <div><span>03</span><strong>Comic post-processing</strong><p>Ink contours, halftone, grain and posterised colour.</p></div>
+        <div><span>04</span><strong>Still or motion output</strong><p>Render to PNG or MP4 from a scene definition.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">I</span><span class="brand-name">INKSTORM<span>ENGINE</span></span></a>
+    <p>ART IN MOTION. BUILT ONE STROKE AT A TIME.</p>
+    <span>© <span id="year">2026</span> INKSTORM ENGINE</span>
+  </footer>
+</body>
+</html>
