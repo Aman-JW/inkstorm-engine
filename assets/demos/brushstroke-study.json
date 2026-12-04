@@ -1,0 +1,9 @@
+{
+  "title": "Brushstroke Study — Vol. 01",
+  "description": "A short camera-drift motion study across the sample illustration.",
+  "artwork": "../artwork/rooftop-afterglow.svg",
+  "video": "../videos/reveal-mini.mp4",
+  "durationSeconds": 5,
+  "format": "1280x720 MP4",
+  "tags": ["camera-drift", "illustration", "motion-study"]
+}
