@@ -95,5 +95,7 @@ void main(){
   c += (paper-.5)*grain;
   c -= smoothstep(.72,.9,noise(px/1.7+7.))*grain*.35;
   c *= 1. - vignette*smoothstep(.35,.85,length(vUv-.5));
-  gl_FragColor = vec4(clamp(c,0.0,1.0),1.);\n  #include <tonemapping_fragment>\n  #include <colorspace_fragment>
+  gl_FragColor = vec4(clamp(c,0.0,1.0),1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
 }`;
