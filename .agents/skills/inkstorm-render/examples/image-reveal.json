@@ -1,11 +1,31 @@
 {
-  "width": 1200, "height": 1312, "fps": 24, "duration": 5, "seed": 4,
+  "width": 1200,
+  "height": 1312,
+  "fps": 24,
+  "duration": 5,
+  "seed": 4,
   "background": "#171010",
-  "camera": [{"t":0,"zoom":1.14,"y":580},{"t":3,"zoom":1.05},{"t":5,"zoom":1.0}],
-  "post": {"grain":0.07,"halftone":0.08,"boil":2.0,"vignette":0.2},
+  "camera": [
+    { "t": 0, "zoom": 1.12, "y": 580 },
+    { "t": 3, "zoom": 1.04 },
+    { "t": 5, "zoom": 1.0 }
+  ],
+  "post": {
+    "grain": 0.10,
+    "halftone": 0.32,
+    "boil": 1.1,
+    "vignette": 0.18,
+    "posterize": 0.58,
+    "ink": 0.62,
+    "contrast": 1.18,
+    "saturation": 1.12,
+    "warmth": 0.10,
+    "dotSize": 5
+  },
   "layers": [
-    {"type":"wash","rect":[0,0,1200,1312],"count":60,"angle":-40,"width":180,"length":800,"start":0,"duration":1.2},
-    {"type":"image","src":"artwork.png","swipes":8,"angle":38,"start":0.8,"duration":2.8},
-    {"type":"splatter","at":[1050,180],"radius":230,"count":90,"size":10,"start":3.2,"duration":0.4}
+    { "type": "wash", "rect": [0, 0, 1200, 1312], "count": 38, "angle": -40, "width": 150, "length": 800, "colors": ["#211719", "#5d211a", "#a72a1d", "#e66b25"], "start": 0, "duration": 1.0 },
+    { "type": "image", "src": "../../../../assets/artwork/rooftop-afterglow.png", "fit": "cover", "swipes": 11, "angle": 38, "start": 0.55, "duration": 3.1 },
+    { "type": "drybrush", "points": [[40, 1100], [380, 950], [790, 1040], [1160, 820]], "width": 95, "color": "#b52b1d", "fragments": 22, "start": 2.6, "duration": 0.8 },
+    { "type": "splatter", "at": [1050, 180], "radius": 230, "count": 95, "size": 10, "color": "#171010", "start": 3.25, "duration": 0.4 }
   ]
 }
