@@ -1,45 +1,56 @@
 ---
 name: inkstorm-render
-description: Renders videos and stills in the Inkstorm art style (acrylic brushstrokes, dry brush, ink outlines, splatter, halftone, paper grain) using Three.js. Use when asked for an Inkstorm or painted comic-poster video, brushstroke title card, brush-reveal of an illustration, or animated paint transition.
+description: Renders stills and videos in the Inkstorm brushstroke and comic-poster style using Three.js. Use for image reveals, brush-title cards, illustrated transitions, and painted motion studies.
 ---
 
 # Inkstorm Render
 
-Turns a JSON scene file into an MP4 or PNG. Run all commands from this skill folder.
+Inkstorm turns a JSON scene into a PNG still or MP4. Run commands from this skill folder.
 
-## Setup (once)
+## Requirements
 
-Needs Node 18+ and `ffmpeg` on PATH.
+- Node.js 20 or newer.
+- ffmpeg on PATH for MP4 output.
+- Chromium installed by Playwright.
 
-    npm install
+## Setup
+
+    npm ci
     npx playwright install chromium
 
 ## Choose an approach
 
-- **User has an illustration** (character art, poster): copy `examples/image-reveal.json`, put the image beside it, set `src`, and set `width`/`height` to the image's aspect ratio. This preserves the artwork's detail.
-- **Titles, backgrounds, transitions**: copy `examples/brush-title.json` and compose procedural layers.
-- **A detailed character from scratch**: procedural layers will not produce illustration-quality figures. Ask for artwork, then use the image approach.
+- **User has an illustration:** copy `examples/image-reveal.json`, set `image.src` to the supplied artwork, and set the scene dimensions to the intended output aspect ratio. The renderer preserves the original artwork and applies a brush reveal and comic treatment.
+- **Titles, backgrounds, and transitions:** copy `examples/brush-title.json` and compose procedural layers.
+- **A detailed character from scratch:** procedural layers do not create illustration-quality figures. Generate or supply the artwork first, then use the image layer.
 
 ## Workflow
 
-1. Write the scene JSON in the user's project (do not overwrite the examples).
-2. Check stills at a few times:
-   `node scripts/render.mjs scene.json --still 2.5 -o out/check.png`
-3. Fix composition, then render:
-   `node scripts/render.mjs scene.json -o out/video.mp4`
-4. Live preview (optional): `node scripts/server.mjs scene.json`.
+1. Create a new scene JSON; do not overwrite the included examples.
+2. Validate it and check still frames:
 
-Scene format and layer options: `references/scene-format.md`.
+       npm test
+       node scripts/render.mjs path/to/scene.json --still 2.5 -o out/check.png
 
-## Style rules
+3. Adjust the composition and render the video:
+
+       node scripts/render.mjs path/to/scene.json -o out/video.mp4
+
+4. For a live preview:
+
+       node scripts/server.mjs path/to/scene.json
+
+Scene format: `references/scene-format.md`.
+
+## Style guidance
 
 - Palette: ink `#171010`, deep red `#7d1214`, red `#b3201b`, vermilion `#e54825`, orange `#f59a1f`, cream `#f6e3b8`.
-- Layer order: wash (background), large strokes/fills, drybrush, ink, hatch, splatter.
-- Paint diagonally (about -30 to -45 degrees) and keep one dominant direction.
-- Stagger `start` times so paint builds up; finish by about 70% of the duration and hold.
+- Layer order: wash, large strokes/fills, drybrush, ink, hatch, splatter.
+- Use a dominant diagonal direction and stagger layer start times.
+- Finish the reveal before the final part of the clip so the completed image has time to hold.
 
 ## Constraints
 
-- Keep `seed` fixed so re-renders are identical.
-- `image.src` must be inside the scene file's folder (or a subfolder).
-- Video has no audio; add it afterwards with ffmpeg.
+- Keep the scene seed fixed for repeatable output.
+- Project-root asset paths such as `/assets/...` work with the bundled local server.
+- Output videos have no audio; add a soundtrack separately with ffmpeg.

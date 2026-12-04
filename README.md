@@ -1,29 +1,32 @@
 # Inkstorm Engine
 
-A Three.js image-compositing and brushstroke renderer with an Antigravity agent skill. It combines supplied artwork with a progressive brush reveal, ink contours, posterized comic shading, halftone, paper grain and procedural paint marks.
+Inkstorm is a Three.js renderer for brushstroke reveals and comic-painted motion. It combines supplied artwork with procedural paint marks, ink contours, posterized shading, halftone and paper grain.
 
-## What's included
+## Features
 
-- Image-driven comic treatment: tonal grouping, Sobel-style ink contours, halftone, warm contrast and paper grain.
-- Procedural brush strokes, dry-brush fragments, ink washes, splatter and progressive image reveals.
-- JSON scene examples for brush-title and image-reveal compositions.
-- A browser player and local render/server scripts.
-- A sample gallery under `assets/` with fictional showcase artwork and a short MP4 motion study. These are demonstration assets, not user artwork.
+- Brushstroke, dry-brush, wash, hatch, fill, splatter and image layers.
+- Progressive stroke and image reveals with deterministic scene seeds.
+- Comic-style post-processing with colour grouping, ink contours, halftone, grain and subtle frame boil.
+- JSON scene files, a browser preview, and CLI rendering to PNG or MP4.
+- Built-in validation and a small sample gallery.
+
+## Requirements
+
+- Node.js 20 or newer.
+- ffmpeg on PATH for MP4 rendering.
+- Chromium installed through Playwright.
 
 ## Quick start
 
-Requirements: Node.js 18+, ffmpeg.
-
 ```bash
 cd .agents/skills/inkstorm-render
-npm install
+npm ci
 npx playwright install chromium
+npm test
 npm run demo
 ```
 
-The demo writes `out/demo.mp4` (ffmpeg required).
-
-To render the image-reveal scene, run:
+The demo writes `out/demo.mp4`. To render one frame:
 
 ```bash
 node scripts/render.mjs examples/image-reveal.json --still 4 -o out/image-reveal.png
@@ -31,8 +34,8 @@ node scripts/render.mjs examples/image-reveal.json --still 4 -o out/image-reveal
 
 ## Use in Antigravity
 
-- **This repository:** open the repo as your workspace.
-- **Other workspaces:** copy `.agents/skills/inkstorm-render` into `~/.gemini/config/skills/`.
+- Open this repository as your workspace.
+- In another workspace, copy `.agents/skills/inkstorm-render` into `~/.gemini/config/skills/`.
 
 Then ask: `Use inkstorm-render to create a 5-second brush title video.`
 
@@ -40,32 +43,33 @@ Then ask: `Use inkstorm-render to create a 5-second brush title video.`
 
 ![Rooftop Afterglow](assets/artwork/rooftop-afterglow.svg)
 
-- [Short reveal motion study](assets/videos/reveal-mini.mp4)
+The included SVG is a simple fictional sample used to demonstrate the renderer. The small MP4 in `assets/videos/` is a separate camera-motion study, not an export of the Inkstorm renderer.
+
+- [Sample motion study](assets/videos/reveal-mini.mp4)
 - [Gallery metadata](assets/demos/rooftop-afterglow.json)
 - [Asset notes](assets/README.md)
-
-The clip is a lightweight camera-motion example created from the sample still; it is not represented as an export produced by the Inkstorm renderer.
 
 ## Project layout
 
 ```text
 .agents/skills/inkstorm-render/
   SKILL.md
-  references/scene-format.md
-  src/                 # renderer, layers, shaders and strokes
-  scripts/             # render and local server entry points
-  examples/            # JSON scene files
-  resources/            # browser player
+  references/
+  src/
+  scripts/
+  examples/
+  resources/
+  test/
 assets/
-  artwork/              # sample stills
-  demos/                # gallery metadata
-  videos/               # short sample motion study
+  artwork/
+  demos/
+  videos/
 ```
 
 ## Scope and limitations
 
-The renderer does not invent detailed characters or scenes from scratch. Supply a source illustration or photograph through the scene `image` layer; the comic treatment and reveal are applied to that source. The project currently has no visual editor or audio pipeline.
+The renderer does not generate detailed characters or scenes from scratch. Supply an illustration or photograph through an `image` layer; the brush reveal and comic treatment are applied to that source. There is no visual editor or audio pipeline.
 
-## License
+## Licence
 
-No license has been selected yet. Unless a license is added, standard copyright applies; public visibility alone does not grant reuse rights.
+No licence has been selected. Public visibility alone does not grant reuse rights.

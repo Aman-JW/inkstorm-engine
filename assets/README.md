@@ -1,9 +1,9 @@
-# Sample Gallery Assets
+# Sample gallery assets
 
-These are fictional demonstration assets created for this repository, not user-provided personal artwork.
+This folder contains the original, simple fictional Rooftop Afterglow SVG and its lightweight motion-study clip. These are demonstration assets, not the separately prepared showcase artwork.
 
-- `artwork/rooftop-afterglow.svg` — original graphic-novel-style sample illustration.
-- `videos/reveal-mini.mp4` — short 5-second motion study built from the sample still.
-- `demos/*.json` — gallery metadata for the sample.
+- `artwork/rooftop-afterglow.svg` — source image for the image-reveal example.
+- `videos/reveal-mini.mp4` — five-second camera-motion study built from the sample still.
+- `demos/*.json` — metadata and brushstroke study settings.
 
-The MP4 is a lightweight example clip and is not presented as an export from the Inkstorm renderer itself.
+The MP4 is not an export produced by the Inkstorm renderer.

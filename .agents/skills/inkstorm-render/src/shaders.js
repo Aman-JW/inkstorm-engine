@@ -18,7 +18,7 @@ void main(){
   float head = reveal*1.08 - .04 + (noise(vec2(y*wid/6., seed))-.5)*.08;
   if (x > head && reveal < 1.) discard;
   float bristle = noise(vec2(y*wid/3.5+seed, x*len/220.));
-  float fine    = noise(vec2(y*wid/1.4-seed, x*len/60.));
+  float fine = noise(vec2(y*wid/1.4-seed, x*len/60.));
   float edge = min(y,1.-y)*2.;
   float ragged = fbm(vec2(x*len/70.+seed, y*3.))*.36;
   float a = smoothstep(ragged-.04, ragged+.04, edge + bristle*.12);
@@ -31,7 +31,9 @@ void main(){
 
 export const IMAGE_FRAG = NOISE + /* glsl */`
 varying vec2 vUv;
-uniform sampler2D map; uniform float reveal, opacity, seed, swipes, angle, aspect;
+uniform sampler2D map;
+uniform vec4 uvRect;
+uniform float reveal, opacity, seed, swipes, angle, aspect;
 void main(){
   vec2 p = (vUv-.5)*vec2(aspect,1.);
   float c=cos(angle), s=sin(angle);
@@ -44,10 +46,11 @@ void main(){
   float order = swipes-1.-band;
   float local = reveal*(swipes+.6) - order;
   float streak = noise(vec2(v*260.+seed, u*7.));
-  float m = smoothstep(-.015,.015, local*1.4 - dir - .12 - streak*.22);
-  if (reveal >= 1.) m = 1.;
-  vec4 t = texture2D(map,vUv);
-  gl_FragColor = vec4(t.rgb, t.a*m*opacity);
+  float mask = smoothstep(-.015,.015, local*1.4 - dir - .12 - streak*.22);
+  if (reveal >= 1.) mask = 1.;
+  vec2 imageUv = uvRect.xy + vUv * uvRect.zw;
+  vec4 pixel = texture2D(map, imageUv);
+  gl_FragColor = vec4(pixel.rgb, pixel.a*mask*opacity);
 }`;
 
 export const POST_FRAG = NOISE + /* glsl */`

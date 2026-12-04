@@ -1,42 +1,253 @@
-import * as THREE from 'three';
-import { strokeMesh } from './strokes.js';
-import { VERT, IMAGE_FRAG } from './shaders.js';
-import { rng, clamp01 } from './random.js';
-function sequence(meshes,overlap=.6){
- const group=new THREE.Group();meshes.forEach(m=>group.add(m));const n=meshes.length,span=1/(1+(n-1)*(1-overlap));
- return {object:group,update(p){meshes.forEach((m,i)=>{m.material.uniforms.reveal.value=clamp01((p-i*span*(1-overlap))/span);});}};
+import * as THREE from "three";
+import { strokeMesh } from "./strokes.js";
+import { VERT, IMAGE_FRAG } from "./shaders.js";
+import { rng, clamp01 } from "./random.js";
+
+function sequence(meshes, overlap = 0.6) {
+  const group = new THREE.Group();
+  meshes.forEach(mesh => group.add(mesh));
+  const count = meshes.length;
+  const span = count <= 1 ? 1 : 1 / (1 + (count - 1) * (1 - overlap));
+
+  return {
+    object: group,
+    update(progress) {
+      meshes.forEach((mesh, index) => {
+        mesh.material.uniforms.reveal.value = clamp01(
+          (progress - index * span * (1 - overlap)) / span
+        );
+      });
+    }
+  };
 }
-const offsetPath=(pts,dx,dy)=>pts.map(p=>[p[0]+dx,p[1]+dy]);
-function normalOf(pts){const a=pts[0],b=pts[pts.length-1],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return [-(b[1]-a[1])/l,(b[0]-a[0])/l];}
-export const builders={
- stroke:s=>sequence([strokeMesh(s.points,s)]),
- ink:s=>sequence([strokeMesh(s.points,{width:8,color:'#120d0b',dry:0,taper:'ink',jitter:.25,...s})]),
- drybrush(s){const r=rng(s.seed),[nx,ny]=normalOf(s.points),w=s.width??90,n=s.fragments??14;
-  return sequence(Array.from({length:n},(_,i)=>{const o=(r()-.5)*w;return strokeMesh(offsetPath(s.points,nx*o,ny*o),{color:s.color??'#151515',width:w*(.05+r()*.18),opacity:.5+r()*.5,dry:.45+r()*.3,seed:s.seed+i*13});}),.9);},
- wash(s){const r=rng(s.seed),[x,y,w,h]=s.rect,n=s.count??30,ang=(s.angle??-35)*Math.PI/180,dx=Math.cos(ang),dy=Math.sin(ang),colors=s.colors??['#b3201b','#e54825','#f59a1f','#f6d9a0'];
-  return sequence(Array.from({length:n},(_,i)=>{const cx=x+r()*w,cy=y+r()*h,l=(s.length??600)*(.5+r()),bend=(r()-.5)*l*.12;
-   return strokeMesh([[cx-dx*l/2,cy-dy*l/2],[cx-dy*bend,cy+dx*bend],[cx+dx*l/2,cy+dy*l/2]],{color:colors[Math.floor(r()*colors.length)],width:(s.width??130)*(.4+r()),dry:(s.dry??.3)*(.5+r()),seed:s.seed+i*31});}),.85);},
- hatch(s){const r=rng(s.seed),[x,y,w,h]=s.rect,n=s.count??24,ang=(s.angle??-55)*Math.PI/180,l=s.length??90;
-  return sequence(Array.from({length:n},(_,i)=>{const cx=x+(i+r()*.6)/n*w,cy=y+r()*h,k=l*(.6+r()*.8)/2;
-   return strokeMesh([[cx-Math.cos(ang)*k,cy-Math.sin(ang)*k],[cx+Math.cos(ang)*k,cy+Math.sin(ang)*k]],{color:s.color??'#120d0b',width:s.width??5,dry:.1,taper:'ink',seed:s.seed+i});}),.85);},
- fill(s){const r=rng(s.seed),rough=s.rough??5,pts=[];
-  s.points.forEach((a,i)=>{const b=s.points[(i+1)%s.points.length],steps=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/22));
-   for(let k=0;k<steps;k++)pts.push(new THREE.Vector2(a[0]+(b[0]-a[0])*k/steps+(r()-.5)*rough,a[1]+(b[1]-a[1])*k/steps+(r()-.5)*rough));});
-  const mat=new THREE.MeshBasicMaterial({color:s.color??'#151515',transparent:true,depthTest:false,side:THREE.DoubleSide});
-  const mesh=new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(pts)),mat);
-  return {object:mesh,update(p){mat.opacity=(s.opacity??1)*clamp01(p);mesh.visible=p>0;}};},
- splatter(s){const r=rng(s.seed),[cx,cy]=s.at,radius=s.radius??160,n=s.count??90,group=new THREE.Group();
-  const mat=new THREE.MeshBasicMaterial({color:s.color??'#120d0b',transparent:true,opacity:s.opacity??1,depthTest:false,side:THREE.DoubleSide});
-  for(let i=0;i<n;i++){const a=r()*Math.PI*2,d=Math.pow(r(),.7)*radius,m=new THREE.Mesh(new THREE.CircleGeometry((s.size??9)*Math.pow(r(),2.5)+1,9),mat);
-   m.position.set(cx+Math.cos(a)*d,cy+Math.sin(a)*d,0);m.rotation.z=a;m.scale.x=1+r()*1.6;group.add(m);}
-  return {object:group,update(p){group.children.forEach((m,i)=>{m.visible=i<p*n;});}};},
- async image(s,scene){const tex=await new THREE.TextureLoader().loadAsync(s.src);tex.generateMipmaps=false;tex.minFilter=THREE.LinearFilter;
-  const [x,y,w,h]=s.rect??[0,0,scene.width,scene.height],ia=tex.image.width/tex.image.height;let pw=w,ph=h;
-  const cover=(s.fit??'cover')==='cover';if((ia>w/h)===cover)pw=h*ia;else ph=w/ia;
-  const mat=new THREE.ShaderMaterial({vertexShader:VERT,fragmentShader:IMAGE_FRAG,transparent:true,depthTest:false,side:THREE.DoubleSide,
-   uniforms:{map:{value:tex},reveal:{value:1},opacity:{value:s.opacity??1},seed:{value:s.seed%101},swipes:{value:s.swipes??7},angle:{value:(s.angle??35)*Math.PI/180},aspect:{value:pw/ph}}});
-  const geo=new THREE.PlaneGeometry(pw,ph),uv=geo.attributes.uv;for(let i=0;i<uv.count;i++)uv.setY(i,1-uv.getY(i));
-  const mesh=new THREE.Mesh(geo,mat);mesh.position.set(x+w/2,y+h/2,0);
-  return {object:mesh,update(p){mat.uniforms.reveal.value=clamp01(p);}};
- }
+
+const offsetPath = (points, dx, dy) => points.map(point => [point[0] + dx, point[1] + dy]);
+
+function normalOf(points) {
+  const first = points[0];
+  const last = points[points.length - 1];
+  const length = Math.hypot(last[0] - first[0], last[1] - first[1]) || 1;
+  return [-(last[1] - first[1]) / length, (last[0] - first[0]) / length];
+}
+
+export const builders = {
+  stroke: spec => sequence([strokeMesh(spec.points, spec)]),
+
+  ink: spec => sequence([strokeMesh(spec.points, {
+    width: 8,
+    color: "#120d0b",
+    dry: 0,
+    taper: "ink",
+    jitter: 0.25,
+    ...spec
+  })]),
+
+  drybrush(spec) {
+    const random = rng(spec.seed);
+    const [normalX, normalY] = normalOf(spec.points);
+    const spread = spec.width ?? 90;
+    const fragments = spec.fragments ?? 14;
+
+    const meshes = Array.from({ length: fragments }, (_, index) => {
+      const offset = (random() - 0.5) * spread;
+      return strokeMesh(offsetPath(spec.points, normalX * offset, normalY * offset), {
+        color: spec.color ?? "#151515",
+        width: spread * (0.05 + random() * 0.18),
+        opacity: 0.5 + random() * 0.5,
+        dry: 0.45 + random() * 0.3,
+        seed: spec.seed + index * 13
+      });
+    });
+    return sequence(meshes, 0.9);
+  },
+
+  wash(spec) {
+    const random = rng(spec.seed);
+    const [x, y, width, height] = spec.rect;
+    const count = spec.count ?? 30;
+    const angle = (spec.angle ?? -35) * Math.PI / 180;
+    const dx = Math.cos(angle);
+    const dy = Math.sin(angle);
+    const colors = spec.colors ?? ["#b3201b", "#e54825", "#f59a1f", "#f6d9a0"];
+
+    const meshes = Array.from({ length: count }, (_, index) => {
+      const centerX = x + random() * width;
+      const centerY = y + random() * height;
+      const length = (spec.length ?? 600) * (0.5 + random());
+      const bend = (random() - 0.5) * length * 0.12;
+      return strokeMesh([
+        [centerX - dx * length / 2, centerY - dy * length / 2],
+        [centerX - dy * bend, centerY + dx * bend],
+        [centerX + dx * length / 2, centerY + dy * length / 2]
+      ], {
+        color: colors[Math.floor(random() * colors.length)],
+        width: (spec.width ?? 130) * (0.4 + random()),
+        dry: (spec.dry ?? 0.3) * (0.5 + random()),
+        seed: spec.seed + index * 31
+      });
+    });
+    return sequence(meshes, 0.85);
+  },
+
+  hatch(spec) {
+    const random = rng(spec.seed);
+    const [x, y, width, height] = spec.rect;
+    const count = spec.count ?? 24;
+    const angle = (spec.angle ?? -55) * Math.PI / 180;
+    const length = spec.length ?? 90;
+    const meshes = Array.from({ length: count }, (_, index) => {
+      const centerX = x + (index + random() * 0.6) / Math.max(count, 1) * width;
+      const centerY = y + random() * height;
+      const halfLength = length * (0.6 + random() * 0.8) / 2;
+      return strokeMesh([
+        [centerX - Math.cos(angle) * halfLength, centerY - Math.sin(angle) * halfLength],
+        [centerX + Math.cos(angle) * halfLength, centerY + Math.sin(angle) * halfLength]
+      ], {
+        color: spec.color ?? "#120d0b",
+        width: spec.width ?? 5,
+        dry: 0.1,
+        taper: "ink",
+        seed: spec.seed + index
+      });
+    });
+    return sequence(meshes, 0.85);
+  },
+
+  fill(spec) {
+    const random = rng(spec.seed);
+    const roughness = spec.rough ?? 5;
+    const points = [];
+
+    spec.points.forEach((point, index) => {
+      const next = spec.points[(index + 1) % spec.points.length];
+      const steps = Math.max(1, Math.ceil(Math.hypot(next[0] - point[0], next[1] - point[1]) / 22));
+      for (let step = 0; step < steps; step++) {
+        const t = step / steps;
+        points.push(new THREE.Vector2(
+          point[0] + (next[0] - point[0]) * t + (random() - 0.5) * roughness,
+          point[1] + (next[1] - point[1]) * t + (random() - 0.5) * roughness
+        ));
+      }
+    });
+
+    const material = new THREE.MeshBasicMaterial({
+      color: spec.color ?? "#151515",
+      transparent: true,
+      depthTest: false,
+      side: THREE.DoubleSide
+    });
+    const mesh = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(points)), material);
+    return {
+      object: mesh,
+      update(progress) {
+        material.opacity = (spec.opacity ?? 1) * clamp01(progress);
+        mesh.visible = progress > 0;
+      }
+    };
+  },
+
+  splatter(spec) {
+    const random = rng(spec.seed);
+    const [centerX, centerY] = spec.at;
+    const radius = spec.radius ?? 160;
+    const count = spec.count ?? 90;
+    const group = new THREE.Group();
+    const material = new THREE.MeshBasicMaterial({
+      color: spec.color ?? "#120d0b",
+      transparent: true,
+      opacity: spec.opacity ?? 1,
+      depthTest: false,
+      side: THREE.DoubleSide
+    });
+
+    for (let index = 0; index < count; index++) {
+      const angle = random() * Math.PI * 2;
+      const distance = Math.pow(random(), 0.7) * radius;
+      const size = (spec.size ?? 9) * Math.pow(random(), 2.5) + 1;
+      const dot = new THREE.Mesh(new THREE.CircleGeometry(size, 9), material);
+      dot.position.set(centerX + Math.cos(angle) * distance, centerY + Math.sin(angle) * distance, 0);
+      dot.rotation.z = angle;
+      dot.scale.x = 1 + random() * 1.6;
+      group.add(dot);
+    }
+
+    return {
+      object: group,
+      update(progress) {
+        group.children.forEach((dot, index) => {
+          dot.visible = index < progress * count;
+        });
+      }
+    };
+  },
+
+  async image(spec, scene) {
+    const texture = await new THREE.TextureLoader().loadAsync(spec.src);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.generateMipmaps = false;
+    texture.minFilter = THREE.LinearFilter;
+    texture.magFilter = THREE.LinearFilter;
+    texture.wrapS = THREE.ClampToEdgeWrapping;
+    texture.wrapT = THREE.ClampToEdgeWrapping;
+    texture.needsUpdate = true;
+
+    const [x, y, boxWidth, boxHeight] = spec.rect ?? [0, 0, scene.width, scene.height];
+    const imageAspect = texture.image.width / texture.image.height;
+    const boxAspect = boxWidth / boxHeight;
+    const fit = spec.fit ?? "cover";
+    let planeWidth = boxWidth;
+    let planeHeight = boxHeight;
+    let uvX = 0;
+    let uvY = 0;
+    let uvWidth = 1;
+    let uvHeight = 1;
+
+    if (fit === "cover") {
+      if (imageAspect > boxAspect) {
+        uvWidth = boxAspect / imageAspect;
+        uvX = (1 - uvWidth) / 2;
+      } else if (imageAspect < boxAspect) {
+        uvHeight = imageAspect / boxAspect;
+        uvY = (1 - uvHeight) / 2;
+      }
+    } else if (imageAspect > boxAspect) {
+      planeHeight = boxWidth / imageAspect;
+    } else {
+      planeWidth = boxHeight * imageAspect;
+    }
+
+    const material = new THREE.ShaderMaterial({
+      vertexShader: VERT,
+      fragmentShader: IMAGE_FRAG,
+      transparent: true,
+      depthTest: false,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      uniforms: {
+        map: { value: texture },
+        uvRect: { value: new THREE.Vector4(uvX, uvY, uvWidth, uvHeight) },
+        reveal: { value: 1 },
+        opacity: { value: spec.opacity ?? 1 },
+        seed: { value: spec.seed % 101 },
+        swipes: { value: spec.swipes ?? 7 },
+        angle: { value: (spec.angle ?? 35) * Math.PI / 180 },
+        aspect: { value: planeWidth / planeHeight }
+      }
+    });
+
+    const geometry = new THREE.PlaneGeometry(planeWidth, planeHeight);
+    // Scene coordinates are y-down; invert V so artwork remains upright.
+    const uv = geometry.attributes.uv;
+    for (let index = 0; index < uv.count; index++) uv.setY(index, 1 - uv.getY(index));
+    uv.needsUpdate = true;
+
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(x + boxWidth / 2, y + boxHeight / 2, 0);
+    return {
+      object: mesh,
+      update(progress) {
+        material.uniforms.reveal.value = clamp01(progress);
+      }
+    };
+  }
 };

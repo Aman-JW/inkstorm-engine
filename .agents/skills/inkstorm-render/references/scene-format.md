@@ -1,33 +1,47 @@
 # Scene format
 
-A scene is a JSON object with canvas dimensions, frame rate, duration, background, optional camera keyframes, post-processing settings and ordered layers.
+A scene is a JSON object describing a canvas, timing, camera keyframes, post-processing and ordered layers. Coordinates are pixels with the origin at the top-left; positive y moves down. Times are seconds.
 
 ## Root properties
 
-- `width`, `height`: output dimensions in pixels.
-- `fps`: frames per second.
-- `duration`: duration in seconds.
-- `seed`: deterministic random seed.
-- `background`: CSS hex colour.
-- `camera`: keyframes with `t`, `x`, `y` and `zoom`.
-- `post`: post-processing controls.
-- `layers`: ordered layer list.
+| Property | Default | Description |
+|---|---:|---|
+| `width` | 1920 | Output width in pixels (2–8192). |
+| `height` | 1080 | Output height in pixels (2–8192). |
+| `fps` | 30 | Frame rate (1–120). |
+| `duration` | 6 | Video duration in seconds (maximum 600). |
+| `seed` | 7 | Deterministic random seed. |
+| `background` | `#171414` | CSS hex background colour. |
+| `camera` | — | Sorted keyframes with `t`, `x`, `y` and `zoom`; x/y describe the view centre. |
+| `post` | — | Comic post-processing controls. |
+| `layers` | `[]` | Layers drawn in array order. |
 
-## Layers
+## Layer types
 
-- `stroke`: a tapered brush stroke using `points`, `width`, `color`, `dry`, `taper` and `jitter`.
-- `ink`: a dark tapered line.
-- `drybrush`: fragmented parallel marks around a path.
-- `wash`: randomized broad strokes inside `rect`.
-- `hatch`: parallel ink marks inside `rect`.
-- `fill`: rough polygon fill using `points`.
-- `splatter`: paint droplets around `at`.
-- `image`: an image at `src`, optionally cropped with `rect` and `fit`; supports swipe reveal through `swipes` and `angle`.
+| Type | Required properties | Optional properties |
+|---|---|---|
+| `stroke` | `points` (2+ [x,y] pairs) | width, color, opacity, dry, taper, jitter |
+| `ink` | `points` (2+ [x,y] pairs) | width, color, opacity, dry, taper, jitter |
+| `drybrush` | `points` (2+ [x,y] pairs) | width, color, fragments |
+| `wash` | `rect` [x,y,width,height] | count, angle, width, length, colors, dry |
+| `hatch` | `rect` [x,y,width,height] | count, angle, length, width, color |
+| `fill` | `points` (3+ [x,y] pairs) | color, opacity, rough |
+| `splatter` | `at` [x,y] | radius, count, size, color, opacity |
+| `image` | `src` | rect, fit (`cover` or `contain`), swipes, angle, opacity |
 
-## Timing
+Every layer may use `start` (default 0), `duration` (default 0.8; 0 makes it instant), and `end` (absolute time at which it is hidden). Explicit seeds override the deterministic layer seed derived from the scene seed.
 
-Each layer supports `start`, `duration`, and optional `end`. Layers reveal in scene order. Camera keyframes are smoothly interpolated.
+## Image layers
+
+The image path is resolved relative to the scene JSON. Project-root paths such as `/assets/artwork/rooftop-afterglow.svg` are also supported by the local server. `cover` fills the target rectangle and crops the image UVs to prevent overflow; `contain` preserves the whole image and letterboxes within the target rectangle. Image textures are interpreted as sRGB.
 
 ## Comic post-processing
 
-The optional `post` object supports `posterize` (0-1), `ink` (0-1), `contrast` (typically 1.0-1.3), `saturation` (typically 1.0-1.2), `warmth` (subtle warm tint), `halftone`, `grain`, `boil`, `dotSize`, and `vignette`. The `image` layer supplies the actual subject; post-processing stylizes it but does not synthesize new objects or characters.
+The optional `post` object supports:
+
+- `posterize` (0–1): tonal grouping.
+- `ink` (0–1): Sobel-style contour strength.
+- `contrast`, `saturation`, and `warmth`: colour treatment.
+- `halftone`, `grain`, `boil`, `dotSize`, and `vignette`: print and motion texture.
+
+The image layer supplies the subject artwork. Post-processing stylizes that artwork; it does not invent detailed characters or scenes.

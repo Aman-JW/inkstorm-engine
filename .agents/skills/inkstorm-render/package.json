@@ -3,9 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "render": "node scripts/render.mjs",
-    "demo": "node scripts/render.mjs examples/brush-title.json -o out/demo.mp4"
+    "demo": "node scripts/render.mjs examples/brush-title.json -o out/demo.mp4",
+    "test": "node --test"
   },
-  "dependencies": { "three": "0.180.0", "playwright": "1.63.0" }
+  "dependencies": {
+    "playwright": "1.63.0",
+    "three": "0.180.0"
+  }
 }
