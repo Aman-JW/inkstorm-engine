@@ -24,7 +24,7 @@
   },
   "layers": [
     { "type": "wash", "rect": [0, 0, 1200, 1312], "count": 38, "angle": -40, "width": 150, "length": 800, "colors": ["#211719", "#5d211a", "#a72a1d", "#e66b25"], "start": 0, "duration": 1.0 },
-    { "type": "image", "src": "../../../../assets/artwork/rooftop-afterglow.png", "fit": "cover", "swipes": 11, "angle": 38, "start": 0.55, "duration": 3.1 },
+    { "type": "image", "src": "/assets/artwork/rooftop-afterglow.png", "fit": "cover", "swipes": 11, "angle": 38, "start": 0.55, "duration": 3.1 },
     { "type": "drybrush", "points": [[40, 1100], [380, 950], [790, 1040], [1160, 820]], "width": 95, "color": "#b52b1d", "fragments": 22, "start": 2.6, "duration": 0.8 },
     { "type": "splatter", "at": [1050, 180], "radius": 230, "count": 95, "size": 10, "color": "#171010", "start": 3.25, "duration": 0.4 }
   ]
