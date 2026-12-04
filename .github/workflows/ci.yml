@@ -26,5 +26,5 @@ jobs:
         run: npm test
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
-      - name: Render image-reveal still
-        run: node scripts/render.mjs examples/image-reveal.json --still 4 -o /tmp/inkstorm-check.png
+      - name: Render procedural demo still
+        run: node scripts/render.mjs examples/brush-title.json --still 3 -o /tmp/inkstorm-check.png

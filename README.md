@@ -8,7 +8,7 @@ Inkstorm is a Three.js renderer for brushstroke reveals and comic-painted motion
 - Progressive stroke and image reveals with deterministic scene seeds.
 - Comic-style post-processing with colour grouping, ink contours, halftone, grain and subtle frame boil.
 - JSON scene files, a browser preview, and CLI rendering to PNG or MP4.
-- Built-in validation and a small sample gallery.
+- Scene validation and automated rendering checks.
 
 ## Requirements
 
@@ -26,10 +26,15 @@ npm test
 npm run demo
 ```
 
-The demo writes `out/demo.mp4`. To render one frame:
+The procedural brush-title demo writes `out/demo.mp4`.
+
+## Render one of the supplied illustrations
+
+The image-reveal example is configured to use the Rainy Noir artwork in `assets/artwork/`. Add the showcase media to the repository first; see [assets/README.md](assets/README.md).
 
 ```bash
 node scripts/render.mjs examples/image-reveal.json --still 4 -o out/image-reveal.png
+node scripts/render.mjs examples/image-reveal.json -o out/image-reveal.mp4
 ```
 
 ## Use in Antigravity
@@ -39,15 +44,9 @@ node scripts/render.mjs examples/image-reveal.json --still 4 -o out/image-reveal
 
 Then ask: `Use inkstorm-render to create a 5-second brush title video.`
 
-## Sample gallery
+## Showcase media
 
-![Rooftop Afterglow](assets/artwork/rooftop-afterglow.svg)
-
-The included SVG is a simple fictional sample used to demonstrate the renderer. The small MP4 in `assets/videos/` is a separate camera-motion study, not an export of the Inkstorm renderer.
-
-- [Sample motion study](assets/videos/reveal-mini.mp4)
-- [Gallery metadata](assets/demos/rooftop-afterglow.json)
-- [Asset notes](assets/README.md)
+The five supplied illustrations and two video demos belong in `assets/artwork/` and `assets/videos/`. They are intentionally kept separate from the renderer source. Follow [the media setup guide](assets/README.md) to add them.
 
 ## Project layout
 
@@ -61,9 +60,8 @@ The included SVG is a simple fictional sample used to demonstrate the renderer. 
   resources/
   test/
 assets/
-  artwork/
-  demos/
-  videos/
+  artwork/              # five supplied showcase images
+  videos/               # two supplied demo videos
 ```
 
 ## Scope and limitations
