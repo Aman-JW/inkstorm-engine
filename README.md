@@ -2,6 +2,20 @@
 
 Inkstorm is a Three.js renderer for brushstroke reveals and comic-painted motion. It combines supplied artwork with procedural paint marks, ink contours, posterized shading, halftone and paper grain.
 
+The repository also includes a visual showcase homepage. The banner is presented as the full-width hero visual, all four illustrations are displayed in the artwork gallery, and both MP4 demos are embedded in the motion section.
+
+## View the showcase
+
+Open `index.html` in a browser, or serve the repository root locally:
+
+```bash
+python -m http.server 8080
+```
+
+Then visit `http://localhost:8080`. The page loads the media directly from `assets/artwork/` and `assets/videos/`.
+
+To publish it with GitHub Pages, open **Settings → Pages** and select **GitHub Actions** as the build and deployment source. The workflow in `.github/workflows/pages.yml` deploys the showcase whenever the homepage, styles, script or showcase media changes on `main`.
+
 ## Features
 
 - Brushstroke, dry-brush, wash, hatch, fill, splatter and image layers.
@@ -9,6 +23,7 @@ Inkstorm is a Three.js renderer for brushstroke reveals and comic-painted motion
 - Comic-style post-processing with colour grouping, ink contours, halftone, grain and subtle frame boil.
 - JSON scene files, a browser preview, and CLI rendering to PNG or MP4.
 - Scene validation and automated rendering checks.
+- Dedicated responsive showcase for the artwork and video demos.
 
 ## Requirements
 
@@ -30,7 +45,7 @@ The procedural brush-title demo writes `out/demo.mp4`.
 
 ## Render one of the supplied illustrations
 
-The image-reveal example is configured to use the Rainy Noir artwork in `assets/artwork/`. Add the showcase media to the repository first; see [assets/README.md](assets/README.md).
+The image-reveal example uses the Rainy Noir artwork at `assets/artwork/rainy-noir-under-amber-streetlight.webp`.
 
 ```bash
 node scripts/render.mjs examples/image-reveal.json --still 4 -o out/image-reveal.png
@@ -46,7 +61,7 @@ Then ask: `Use inkstorm-render to create a 5-second brush title video.`
 
 ## Showcase media
 
-The five supplied illustrations and two supplied video demos belong in `assets/artwork/` and `assets/videos/`. They are intentionally kept separate from the renderer source. Follow [the media setup guide](assets/README.md) to add them.
+The five illustrations and two supplied video demos are already stored in `assets/artwork/` and `assets/videos/`. The root showcase page uses those files directly; keep their filenames and folder paths unchanged. See [the media usage terms](assets/MEDIA-LICENSE.md).
 
 ## License
 
@@ -57,6 +72,9 @@ The showcase artwork and video assets are excluded from the MIT grant. See [asse
 ## Project layout
 
 ```text
+index.html                 # visual showcase homepage
+styles.css                 # responsive gallery and motion showcase styles
+showcase.js                # navigation and video behaviour
 .agents/skills/inkstorm-render/
   SKILL.md
   references/
@@ -66,8 +84,8 @@ The showcase artwork and video assets are excluded from the MIT grant. See [asse
   resources/
   test/
 assets/
-  artwork/              # five supplied showcase images
-  videos/               # two supplied demo videos
+  artwork/                 # five supplied illustrations, including the hero banner
+  videos/                  # two supplied demo films
 ```
 
 ## Scope and limitations
