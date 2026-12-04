@@ -1,0 +1,9 @@
+{
+  "title": "Rooftop Afterglow",
+  "description": "A fictional graphic-novel sample scene used to demonstrate the Inkstorm Engine gallery workflow.",
+  "artwork": "../artwork/rooftop-afterglow.svg",
+  "video": "../videos/reveal-mini.mp4",
+  "durationSeconds": 5,
+  "format": "1280x720 MP4",
+  "tags": ["comic", "brushstroke", "ink", "halftone", "motion-study"]
+}
