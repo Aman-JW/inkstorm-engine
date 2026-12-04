@@ -1,0 +1,11 @@
+{
+  "name": "inkstorm-render",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node scripts/render.mjs",
+    "demo": "node scripts/render.mjs examples/brush-title.json -o out/demo.mp4"
+  },
+  "dependencies": { "three": "0.180.0", "playwright": "1.63.0" }
+}
