@@ -1,0 +1,30 @@
+name: Inkstorm checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate-and-render:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .agents/skills/inkstorm-render
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: .agents/skills/inkstorm-render/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Validate scenes
+        run: npm test
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Render image-reveal still
+        run: node scripts/render.mjs examples/image-reveal.json --still 4 -o /tmp/inkstorm-check.png
