@@ -7,7 +7,7 @@ A Three.js brushstroke renderer and Antigravity agent skill for turning JSON sce
 - Procedural brush strokes, ink washes, splatter, halftone, paper grain and shader effects.
 - JSON scene examples for brush-title and image-reveal compositions.
 - A browser player and local render/server scripts.
-- A sample gallery under `assets/` with illustrative artwork and short demo clips. These are fictional showcase assets, not user artwork.
+- A sample gallery under `assets/` with fictional showcase artwork and short MP4 motion studies. These are demonstration assets, not user artwork.
 
 ## Quick start
 
@@ -29,6 +29,16 @@ The demo writes `out/demo.mp4` (ffmpeg required).
 
 Then ask: `Use inkstorm-render to create a 5-second brush title video.`
 
+## Sample gallery
+
+![Rooftop Afterglow](assets/artwork/rooftop-afterglow.svg)
+
+- [Short reveal motion study](assets/videos/reveal-mini.mp4)
+- [Gallery metadata](assets/demos/rooftop-afterglow.json)
+- [Asset notes](assets/README.md)
+
+The clips are lightweight motion studies built from the sample still; they are examples, not exports produced by the Inkstorm renderer itself.
+
 ## Project layout
 
 ```text
@@ -38,11 +48,11 @@ Then ask: `Use inkstorm-render to create a 5-second brush title video.`
   src/                 # renderer, layers, shaders and strokes
   scripts/             # render and local server entry points
   examples/            # JSON scene files
-  resources/            # browser player
+  resources/           # browser player
 assets/
   artwork/              # sample stills
-  demos/                # scene files for the gallery
-  videos/               # short rendered demo clips
+  demos/                # gallery metadata
+  videos/               # short sample motion studies
 ```
 
 ## Scope and limitations
@@ -51,4 +61,4 @@ The renderer creates procedural marks and compositing effects. Detailed characte
 
 ## License
 
-See `LICENSE` for reuse terms.
+No license has been selected yet. Unless a license is added, standard copyright applies; public visibility alone does not grant reuse rights.
