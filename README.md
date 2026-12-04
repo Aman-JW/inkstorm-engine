@@ -1,40 +1,114 @@
-# Inkstorm Engine
+<div align="center">
+  <img src="assets/artwork/inkstorm-engine-comic-banner.webp" alt="Inkstorm Engine — comic brushstroke banner" width="100%">
 
-Inkstorm is a Three.js renderer for brushstroke reveals and comic-painted motion. It combines supplied artwork with procedural paint marks, ink contours, posterized shading, halftone and paper grain.
+  <h1>INKSTORM ENGINE</h1>
+  <p><strong>A Three.js rendering engine for brushstroke reveals and comic-painted motion.</strong></p>
+  <p>Turn supplied artwork into expressive, cinematic scenes with painted transitions, ink contours, halftone texture and motion.</p>
 
-The repository also includes a visual showcase homepage. The banner is presented as the full-width hero visual, all four illustrations are displayed in the artwork gallery, and both MP4 demos are embedded in the motion section.
+  <p>
+    <a href="#sample-artwork">Sample artwork</a> ·
+    <a href="#motion-studies">Watch the demos</a> ·
+    <a href="#quick-start">Quick start</a> ·
+    <a href="https://github.com/Aman-JW/inkstorm-engine">Source code</a>
+  </p>
+</div>
 
-## View the showcase
+<p align="center">
+  <img alt="Three.js" src="https://img.shields.io/badge/Three.js-rendering-black?logo=threedotjs">
+  <img alt="Node.js" src="https://img.shields.io/badge/Node.js-20%2B-339933?logo=nodedotjs&logoColor=white">
+  <img alt="Output" src="https://img.shields.io/badge/Export-PNG%20%2F%20MP4-8b5cf6">
+  <img alt="Style" src="https://img.shields.io/badge/Style-Brushstroke%20%2B%20Comic-e56a35">
+  <img alt="Skill" src="https://img.shields.io/badge/Antigravity-Skill-64748b">
+</p>
 
-Open `index.html` in a browser, or serve the repository root locally:
+## The idea
 
-```bash
-python -m http.server 8080
-```
+Inkstorm combines supplied illustrations with procedural paint marks, dry-brush strokes, washes, hatching, splatter, ink contours and posterised shading. Scene files define the artwork layers, camera movement and reveal timing. Render the result as a still PNG or an MP4 sequence.
 
-Then visit `http://localhost:8080`. The page loads the media directly from `assets/artwork/` and `assets/videos/`.
+## Sample artwork
 
-To publish it with GitHub Pages, open **Settings → Pages** and select **GitHub Actions** as the build and deployment source. The workflow in `.github/workflows/pages.yml` deploys the showcase whenever the homepage, styles, script or showcase media changes on `main`.
+A selection of the artwork included with the project. Select an image to open its full-size file.
 
-## Features
+<table>
+  <tr>
+    <td width="50%">
+      <a href="assets/artwork/rainy-noir-under-amber-streetlight.webp">
+        <img src="assets/artwork/rainy-noir-under-amber-streetlight.webp" alt="Rainy noir beneath an amber streetlight" width="100%">
+      </a>
+      <p align="center"><strong>01 · Rainy Noir</strong><br><sub>Atmosphere / Light</sub></p>
+    </td>
+    <td width="50%">
+      <a href="assets/artwork/rugged-bearded-man-in-dramatic-brushstrokes.webp">
+        <img src="assets/artwork/rugged-bearded-man-in-dramatic-brushstrokes.webp" alt="Portrait of a rugged bearded man in dramatic brushstrokes" width="100%">
+      </a>
+      <p align="center"><strong>02 · The Portrait</strong><br><sub>Character / Ink</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <a href="assets/artwork/neon-rain-shadow-alley.webp">
+        <img src="assets/artwork/neon-rain-shadow-alley.webp" alt="Neon-lit alley in the rain" width="100%">
+      </a>
+      <p align="center"><strong>03 · Neon Shadows</strong><br><sub>Noir / Colour</sub></p>
+    </td>
+    <td width="50%">
+      <a href="assets/artwork/sunset-sentinel-above-the-city.webp">
+        <img src="assets/artwork/sunset-sentinel-above-the-city.webp" alt="Sentinel overlooking a city at sunset" width="100%">
+      </a>
+      <p align="center"><strong>04 · The Sentinel</strong><br><sub>Horizon / Scale</sub></p>
+    </td>
+  </tr>
+</table>
 
-- Brushstroke, dry-brush, wash, hatch, fill, splatter and image layers.
-- Progressive stroke and image reveals with deterministic scene seeds.
-- Comic-style post-processing with colour grouping, ink contours, halftone, grain and subtle frame boil.
-- JSON scene files, a browser preview, and CLI rendering to PNG or MP4.
-- Scene validation and automated rendering checks.
-- Dedicated responsive showcase for the artwork and video demos.
+## Motion studies
 
-## Requirements
+The video files are included in the repository. Click either visual preview to open the MP4.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="assets/videos/inkstorm-artwork-reveal.mp4">
+        <img src="assets/artwork/rainy-noir-under-amber-streetlight.webp" alt="Open the Inkstorm artwork reveal video" width="100%">
+      </a>
+      <h3>▶ Artwork Reveal</h3>
+      <p>From the first brush mark to the finished frame.</p>
+      <p><a href="assets/videos/inkstorm-artwork-reveal.mp4"><strong>▶ Watch artwork reveal (MP4)</strong></a></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="assets/videos/inkstorm-title-demo.mp4">
+        <img src="assets/artwork/rugged-bearded-man-in-dramatic-brushstrokes.webp" alt="Open the Inkstorm title demo video" width="100%">
+      </a>
+      <h3>▶ Title Sequence</h3>
+      <p>Painted typography with a cinematic pulse.</p>
+      <p><a href="assets/videos/inkstorm-title-demo.mp4"><strong>▶ Watch title demo (MP4)</strong></a></p>
+    </td>
+  </tr>
+</table>
+
+> GitHub README previews do not behave like a full video player for repository MP4 files. The preview images above are clickable and open the corresponding video file.
+
+## What the engine does
+
+- **Layer-based scenes:** combine image layers, brush marks, washes, hatching and splatter.
+- **Progressive reveals:** animate strokes and image layers with deterministic scene seeds.
+- **Comic finish:** apply ink contours, colour grouping, halftone, paper grain and subtle frame boil.
+- **Camera motion:** create controlled pans, zooms and reveal sequences.
+- **Still or motion output:** render scene definitions to PNG or MP4.
+- **Antigravity skill:** use the renderer through the included `inkstorm-render` skill.
+
+## Quick start
+
+### Requirements
 
 - Node.js 20 or newer.
 - ffmpeg on PATH for MP4 rendering.
 - Chromium installed through Playwright.
 
-## Quick start
+### Install and run
 
 ```bash
-cd .agents/skills/inkstorm-render
+git clone https://github.com/Aman-JW/inkstorm-engine.git
+cd inkstorm-engine/.agents/skills/inkstorm-render
 npm ci
 npx playwright install chromium
 npm test
@@ -43,51 +117,50 @@ npm run demo
 
 The procedural brush-title demo writes `out/demo.mp4`.
 
-## Render one of the supplied illustrations
+### Run the visual showcase
 
-The image-reveal example uses the Rainy Noir artwork at `assets/artwork/rainy-noir-under-amber-streetlight.webp`.
+From the repository root:
 
 ```bash
-node scripts/render.mjs examples/image-reveal.json --still 4 -o out/image-reveal.png
-node scripts/render.mjs examples/image-reveal.json -o out/image-reveal.mp4
+python -m http.server 8080
+```
+
+Open `http://localhost:8080`. The homepage loads the banner, gallery artwork and video files from the `assets/` directory.
+
+### Render a supplied illustration
+
+From the repository root:
+
+```bash
+node .agents/skills/inkstorm-render/scripts/render.mjs examples/image-reveal.json --still 4 -o out/image-reveal.png
+node .agents/skills/inkstorm-render/scripts/render.mjs examples/image-reveal.json -o out/image-reveal.mp4
 ```
 
 ## Use in Antigravity
 
-- Open this repository as your workspace.
-- In another workspace, copy `.agents/skills/inkstorm-render` into `~/.gemini/config/skills/`.
+Copy `.agents/skills/inkstorm-render` into your workspace skills folder or into `~/.gemini/config/skills/`. Ensure Node.js 20+ and ffmpeg are installed, then ask:
 
-Then ask: `Use inkstorm-render to create a 5-second brush title video.`
-
-## Showcase media
-
-The five illustrations and two supplied video demos are already stored in `assets/artwork/` and `assets/videos/`. The root showcase page uses those files directly; keep their filenames and folder paths unchanged. See [the media usage terms](assets/MEDIA-LICENSE.md).
-
-## License
-
-The Inkstorm Engine software is licensed under the [MIT License](LICENSE), permitting commercial use, modification and redistribution subject to its notice and disclaimer requirements.
-
-The showcase artwork and video assets are excluded from the MIT grant. See [assets/MEDIA-LICENSE.md](assets/MEDIA-LICENSE.md) for their separate usage terms.
+> Use inkstorm-render to create a 5-second brushstroke reveal from my artwork.
 
 ## Project layout
 
 ```text
-index.html                 # visual showcase homepage
-styles.css                 # responsive gallery and motion showcase styles
-showcase.js                # navigation and video behaviour
-.agents/skills/inkstorm-render/
-  SKILL.md
-  references/
-  src/
-  scripts/
-  examples/
-  resources/
-  test/
+index.html                         # visual showcase homepage
+styles.css                         # responsive showcase layout
+showcase.js                        # navigation and video behaviour
 assets/
-  artwork/                 # five supplied illustrations, including the hero banner
-  videos/                  # two supplied demo films
+  artwork/                         # banner + four sample illustrations
+  videos/                          # two MP4 demo films
+  MEDIA-LICENSE.md                 # separate media usage terms
+.agents/skills/inkstorm-render/    # rendering engine and Antigravity skill
+examples/                          # sample scene definitions
+scripts/                           # project-level scripts
+README.md                          # this project overview
+LICENSE                            # MIT license for software
 ```
 
-## Scope and limitations
+## License and media rights
 
-The renderer does not generate detailed characters or scenes from scratch. Supply an illustration or photograph through an `image` layer; the brush reveal and comic treatment are applied to that source. There is no visual editor or audio pipeline.
+The Inkstorm Engine software is licensed under the [MIT License](LICENSE).
+
+The showcase banner, illustrations and videos are **not** covered by the software MIT license. Their separate usage terms are documented in [assets/MEDIA-LICENSE.md](assets/MEDIA-LICENSE.md). Do not assume that publishing this repository grants permission to reuse or redistribute the media.
