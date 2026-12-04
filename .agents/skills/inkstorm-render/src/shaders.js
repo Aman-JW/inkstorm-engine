@@ -52,6 +52,8 @@ void main(){
 
 export const POST_FRAG = NOISE + /* glsl */`
 varying vec2 vUv;
+#include <tonemapping_pars_fragment>
+#include <colorspace_pars_fragment>
 uniform sampler2D map; uniform vec2 res;
 uniform float frameSeed, grain, halftone, boil, dot_, vignette;
 uniform float posterize, ink, contrast, saturation, warmth;
