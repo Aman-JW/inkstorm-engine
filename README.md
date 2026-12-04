@@ -46,7 +46,13 @@ Then ask: `Use inkstorm-render to create a 5-second brush title video.`
 
 ## Showcase media
 
-The five supplied illustrations and two video demos belong in `assets/artwork/` and `assets/videos/`. They are intentionally kept separate from the renderer source. Follow [the media setup guide](assets/README.md) to add them.
+The five supplied illustrations and two supplied video demos belong in `assets/artwork/` and `assets/videos/`. They are intentionally kept separate from the renderer source. Follow [the media setup guide](assets/README.md) to add them.
+
+## License
+
+The Inkstorm Engine software is licensed under the [MIT License](LICENSE), permitting commercial use, modification and redistribution subject to its notice and disclaimer requirements.
+
+The showcase artwork and video assets are excluded from the MIT grant. See [assets/MEDIA-LICENSE.md](assets/MEDIA-LICENSE.md) for their separate usage terms.
 
 ## Project layout
 
@@ -67,7 +73,3 @@ assets/
 ## Scope and limitations
 
 The renderer does not generate detailed characters or scenes from scratch. Supply an illustration or photograph through an `image` layer; the brush reveal and comic treatment are applied to that source. There is no visual editor or audio pipeline.
-
-## Licence
-
-No licence has been selected. Public visibility alone does not grant reuse rights.
