@@ -40,6 +40,19 @@ export function validateScene(spec) {
   if (!finite(duration) || duration <= 0 || duration > 600) {
     throw new Error("duration must be greater than 0 and no more than 600 seconds");
   }
+  if (spec.seed !== undefined && !finite(spec.seed)) {
+    throw new Error("seed must be a finite number");
+  }
+
+  if (spec.post !== undefined && (!spec.post || typeof spec.post !== "object" || Array.isArray(spec.post))) {
+    throw new Error("post must be an object");
+  }
+  for (const [key, value] of Object.entries(spec.post ?? {})) {
+    if (!finite(value)) throw new Error(`post.${key} must be a finite number`);
+  }
+  if (spec.post?.dotSize !== undefined && spec.post.dotSize <= 0) throw new Error("post.dotSize must be greater than 0");
+  if (spec.post?.contrast !== undefined && spec.post.contrast <= 0) throw new Error("post.contrast must be greater than 0");
+  if (spec.post?.boilFps !== undefined && spec.post.boilFps <= 0) throw new Error("post.boilFps must be greater than 0");
 
   if (spec.layers !== undefined && !Array.isArray(spec.layers)) {
     throw new Error("layers must be an array");
